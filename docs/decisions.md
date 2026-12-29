@@ -12,5 +12,3 @@
 
    1. Clear-cut decisions for maintenance team, not just a passive RUL metric.
 
-
-
