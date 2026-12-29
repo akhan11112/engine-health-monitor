@@ -7,7 +7,7 @@
    5. However, a fundamental limitation is that the data is from simulations, not from real aircrafts.
 2. Started with FD001 only:
 
-   1. 100 training + 100 testing engines, One operating condition and one fault type (HPC degradation).
+   1. 100 training + 100 testing engines, one operating condition and one fault type (HPC degradation).
 3. Predicting a service decision, not just remaining life:
 
    1. Clear-cut decisions for maintenance team, not just a passive RUL metric.
