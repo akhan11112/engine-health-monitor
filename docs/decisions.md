@@ -1,9 +1,13 @@
 1. Used NASA's C-MAPSS turbofan data:
 
-   1. Models transient engine behaviour, control systems and engine dynamics, and degradation for both nominal and faulty conditions, all the way to failure.
+   1. Simulated turbofan-engine dataset used for RUL prediction. 
+   2. Publicly available 
+   3. Contains multivariate engine-cycle data, training run-to-failure trajectories, test trajectories and separate RUI labels.
+   4. Each engine starts out healthy then develops a fault
+   5. However, a fundamental limitation is that the data is from simulations, not from real aircrafts.
 2. Started with FD001 only:
 
-   1. One operating condition and one fault type.
+   1. 100 training + 100 testing engines, One operating condition and one fault type (HPC degradation).
 3. Predicting a service decision, not just remaining life:
 
    1. Clear-cut decisions for maintenance team, not just a passive RUL metric.
