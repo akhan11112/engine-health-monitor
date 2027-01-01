@@ -28,10 +28,19 @@ There are 20,631 rows in total for 100 different engines. Each row displays the 
 
 *Caution*
 
-As the sensor_11 figure shows, the readings are noisy shown by the chart's jagged lines.
+As the sensor_11 figure shows inside the figures folder, the readings are noisy shown by the chart's jagged lines. A trend throughout the sensors needs to be examined.
 
 
 ### **3. Target**
+
+````math
+$$RUL = t_{fail} - t$$
+````
+
+where:
+
+* t: current flight for current engine
+* $t_{fail}: last flight for current engine$
 
 
 **Compression efficiency**
