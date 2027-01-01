@@ -16,7 +16,7 @@ Compressing air will always heat it, the idea is to use the least possible heat 
 
 Assuming isentropic compression (With no losses and heat escaping), temperature is determined by pressure alone:
 
-	             T\_ideal = T2  x (P30 / P2)^((k-1)/ k)
+	             T_ideal = T2  x (P30 / P2)^((k-1)/ k)
 $$\eta = \frac{T_2\left[(P_{30}/P_2)^{(\gamma-1)/\gamma} - 1\right]}{T_{30} - T_2}$$
 
 Where:
