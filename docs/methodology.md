@@ -10,19 +10,19 @@ Compressing air will always heat it, the idea is to use the least possible heat 
 
 
 
-1. Perfect outlet temperature
+1\. Perfect outlet temperature
 
 
 
 Assuming isentropic compression (With no losses and heat escaping), temperature is determined by pressure alone:	
 
 ````math
-$$T_{ideal} = T_{2}(P_{30} / P_{2})^{[(k-1)/ k]}$$
+$$T_{ideal} = T_{2}(P_{30} / P_{2})^{[(\gamma-1)/ \gamma]}$$
 ````
 Where:
 
 * P30 / P2: pressure ratio 
-* k: ratio of specific heats \~ 1.4
+* \gamma: ratio of specific heats \~ 1.4
 
 
 2\. Temperature rises:
