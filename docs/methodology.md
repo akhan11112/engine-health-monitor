@@ -23,17 +23,20 @@ Where:
 * P30 / P2: pressure ratio 
 * k: ratio of specific heats \~ 1.4
 
+
 2\. Temperature rises:
 
 ````math
 $$\eta = (T_{ideal} - T_{2}) / (T_{30} - T_{2})$$ 
 ````
 
+
 Combining both gives one formula for thermal efficiency:
 
 ````math
 $$\eta = \frac{T_2\left[(P_{30}/P_2)^{(\gamma-1)/\gamma} - 1\right]}{T_{30} - T_2}$$
 ````
+
 
 NOTE: Temperature values must be absolute (Kelvin or Rankine). NASA's are in Rankine, so they don't need to be converted.
 
