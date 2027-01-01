@@ -26,28 +26,48 @@ The dataset effectively contains the medical records of the full set of engines.
 There are 20,631 rows in total for 100 different engines. Each row displays the engine's state given the varied sensor readings. The number of rows for each engine displays the number of flights the engine took before eventually failing, and it's symptoms for each of those flights. This gives us a varied dataset since we can learn *conditions* from 100 different engines to see how failure was brought about. We split training + testing by engine, not by row (prevent data leakage), so we can learn about each individual engine in the training stage. 
 
 
-*Caution*
+*Caution:*
 
 As the sensor_11 figure shows inside the figures folder, the readings are noisy shown by the chart's jagged lines. A trend throughout the sensors needs to be examined.
 
 
 ### **3. Target**
 
+We can determine the RUL from the equation below:
+
 ````math
-$$RUL = t_{fail} - t$$
+RUL = t_{fail} - t
 ````
 
 where:
 
 * t: current flight for current engine
-* $t_{fail}: last flight for current engine$
+* $t_{fail}:$ last flight for current engine
 
+However, as sensor_11.png shows, the trend for flights 280-125 is relatively constant, only above approximately 125 flights before failure showcase a useful pattern, so the RUL was capped at 125. This is a judgement however, so errors are measured against a capped RUL.
+
+````math
+RUL = min(125, t_{fail}, t)
+````
+
+### **4. The Physics**
+
+Just visualising the compressor's outlet temperature rise with wear is not enough. Efficiency is needed to accurately determine the engine's health from its symptoms. It examines: given how much the air was compressed, is it hotter than it should be?
+
+````math
+\eta = \frac{ideal temperature rise}{actual temperature rise}
+````
+
+* The ideal rise is given by the pressure ratio, accounting for how hard the compressor is working
+* The actual rise is what's measured. Reduced due to friction, leakage and disturbed airflow.
+
+We calculated efficiency for each flight, then compared the average: early in life (RUL > 150) with the average in the last 10 flights. This led to an efficiency drop from 0.886 to 0.873 implying a 1.5% increase in work for the same compression when the engine is about fail.
+ 
 
 **Compression efficiency**
 
 
-
-Compressing air will always heat it, the idea is to use the least possible heat to obtain the needed useful work output, without wasting excess energy. However, in practice there is always an excess input to account for pressure and frictional losses, as well as energy lost to auxiliary equipment. This discrepancy is represented by the compression efficiency
+Compressing air will always heat it, the idea is to use the least possible work to obtain the needed useful work output, without wasting excess energy. However, in practice there is always an excess input to account for pressure and frictional losses. This discrepancy is represented by the compression efficiency.
 
 
 
@@ -58,7 +78,7 @@ Compressing air will always heat it, the idea is to use the least possible heat 
 Assuming isentropic compression (with no losses and heat escaping), temperature is determined by pressure alone:	
 
 ````math
-$$T_{ideal} = T_{2}(P_{30} / P_{2})^{[(\gamma-1)/ \gamma]}$$
+T_{ideal} = T_{2}(P_{30} / P_{2})^{[(\gamma-1)/ \gamma]}
 ````
 Where:
 
@@ -69,21 +89,21 @@ Where:
 2\. Temperature rises:
 
 ````math
-$$\eta = (T_{ideal} - T_{2}) / (T_{30} - T_{2})$$ 
+\eta = (T_{ideal} - T_{2}) / (T_{30} - T_{2})
 ````
 
 
-Combining both gives one formula for thermal efficiency:
+Combining both gives one formula for isentropic efficiency:
 
 ````math
-$$\eta = \frac{T_2\left[(P_{30}/P_2)^{[(\gamma-1)/\gamma}] - 1\right]}{T_{30} - T_2}$$
+\eta = \frac{T_2\left[(P_{30}/P_2)^{[(\gamma-1)/\gamma}] - 1\right]}{T_{30} - T_2}
 ````
 
 
 NOTE: Temperature values must be absolute (Kelvin or Rankine). NASA's are in Rankine, so they don't need to be converted.
 
 
-````math
+````
 RUL = engine's last flight - current flight (capped at 125)
 ````
 
