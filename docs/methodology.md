@@ -22,7 +22,7 @@ $$T_{ideal} = T_{2}(P_{30} / P_{2})^{[(\gamma-1)/ \gamma]}$$
 Where:
 
 * P30 / P2: pressure ratio 
-* \gamma: ratio of specific heats \~ 1.4
+* $$\gamma:$$ ratio of specific heats \~ 1.4
 
 
 2\. Temperature rises:
