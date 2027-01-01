@@ -1,4 +1,4 @@
-# **This document details all the math concepts implemented.**
+## **This document details all the math concepts implemented.**
 
 
 
