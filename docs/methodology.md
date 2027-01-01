@@ -1,6 +1,20 @@
-## **This document details all the math concepts implemented.**
+**Scope**
+
+Examining engines is tricky. Looking inside every single engine is tedious and inefficient. When is the right time to dispense of one? There are 3 classic strategies:
+
+* Servicing an engine every N flights: can be too late for some and wasteful for others. Small manufacturing differences and early wear mean no two engines start their useful life in identical conditions. Additionally, the fault doesn't begin at the same flight in every engine, neither is the fault growth rate identical for each engine.
+
+* Run to failure, i.e. fixing when its already broken: safety risk and huge disruption.
+
+* Predictive: only when its needed, but an accurate judgement model is imperative.
 
 
+We need a strategy to predict when an engine shows emerging signs of becoming faulty. The problem is that wear is hidden. We need a method to infer engine efficiency from its sensors, to determine its RUL (Remaining Useful Life) and the subsequent actions to take i.e. whether to service or fly.
+
+
+Our study covers one simulated engine fleet, one operating condition and one engine fault (wear in the high-pressure compressor). It doesn't claim to work on real flights, since that requires data based on real scenarios.
+
+Ultimately, flight count measures the *age* at which an engine fails, but we need the *conditions* which caused it to fail. This is where machine learning comes in.
 
 **Compression efficiency**
 
